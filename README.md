@@ -2,83 +2,88 @@
 
 > **An AI-powered daily sports newsletter built with AWS serverless services.**
 
-SportsPulse AI is a serverless application that automatically collects the latest sports updates, generates an AI-powered newsletter using Amazon Bedrock, and delivers it directly to your inbox via Amazon SES. The entire workflow is automated using Amazon EventBridge Scheduler, making it a fully hands-free daily sports briefing system.
+SportsPulse AI is a fully serverless application that automatically collects the latest sports updates, generates an AI-powered newsletter using Amazon Bedrock, and delivers it to your inbox using Amazon SES. The entire workflow is scheduled with Amazon EventBridge Scheduler, enabling a hands-free daily sports briefing.
 
 ---
 
-## ✨ Features
+## 🚀 Features
 
 - ⚽ Fetches the latest Football updates
 - 🏏 Fetches the latest Cricket updates
 - 🏎️ Fetches the latest Formula 1 updates
-- 🤖 Generates intelligent sports summaries using Amazon Bedrock (Nova Lite)
-- 📧 Sends beautifully formatted newsletters via Amazon SES
-- ⏰ Runs automatically every day using Amazon EventBridge Scheduler
-- ☁️ Fully serverless architecture on AWS
+- 🤖 Generates AI-powered summaries with Amazon Bedrock (Nova Lite)
+- 📧 Sends HTML newsletters via Amazon SES
+- ⏰ Runs automatically every day with Amazon EventBridge Scheduler
+- ☁️ Fully serverless AWS architecture
 
 ---
 
 # 🏗️ Architecture
 
-> *(Insert your architecture diagram here)*
+![Architecture](assets/architecture-diagram.png)
+
+### Workflow
 
 ```
-Amazon EventBridge Scheduler
-            │
-            ▼
-      AWS Lambda
-            │
-            ▼
-      API-SPORTS
-   ⚽   🏏   🏎️
-            │
-            ▼
- Amazon Bedrock (Nova Lite)
-            │
-            ▼
-      Amazon SES
-            │
-            ▼
-      User's Inbox
+EventBridge Scheduler
+        │
+        ▼
+   AWS Lambda
+        │
+        ▼
+   API-SPORTS APIs
+   ⚽ Football
+   🏏 Cricket
+   🏎️ Formula 1
+        │
+        ▼
+ Amazon Bedrock
+ (Nova Lite)
+        │
+        ▼
+ Amazon SES
+        │
+        ▼
+ User's Inbox
 ```
 
 ---
 
-# 🚀 AWS Services Used
+# 🛠️ AWS Services Used
 
-| AWS Service | Purpose |
-|-------------|---------|
+| Service | Purpose |
+|----------|---------|
 | AWS Lambda | Executes the application logic |
-| Amazon EventBridge Scheduler | Automates daily execution |
+| Amazon EventBridge Scheduler | Triggers the application automatically |
 | Amazon Bedrock | Generates AI-powered sports summaries |
-| Amazon SES | Delivers newsletters via email |
-| Amazon CloudWatch | Logs and monitors executions |
+| Amazon SES | Sends the newsletter via email |
+| Amazon CloudWatch | Stores execution logs and monitoring |
 
 ---
 
-# 📸 Project Showcase
+# 📸 Project Screenshots
 
-## Lambda Execution
+### Lambda Execution
 
-*Add a screenshot of a successful Lambda execution.*
-
----
-
-## EventBridge Scheduler
-
-*Add a screenshot of the daily scheduler configuration.*
+![Lambda Success](screenshots/lambda-success.png)
 
 ---
 
-## CloudWatch Logs
+### EventBridge Scheduler
 
-*Add a screenshot showing successful execution logs.*
+![EventBridge Scheduler](screenshots/eventbridge-scheduler.png)
 
 ---
 
-## Newsletter Preview
+### CloudWatch Logs
 
-*Add a screenshot of the HTML email received in your inbox.*
+![CloudWatch Logs](screenshots/cloudwatch-logs.png)
+
+---
+
+### Newsletter Preview
+
+![Newsletter Preview](screenshots/email-preview.png)
 
 ---
 
@@ -86,100 +91,70 @@ Amazon EventBridge Scheduler
 
 ```text
 SportsPulse-AI/
-
-README.md
-LICENSE
-.gitignore
-requirements.txt
-event.json
-
-lambda_function.py
-football.py
-cricket.py
-formula1.py
-bedrock.py
-ses_email.py
-
-assets/
-├── banner.png
-├── architecture-diagram.png
-├── email-preview.png
-└── logo.png
-
-screenshots/
-├── lambda-success.png
-├── cloudwatch-logs.png
-├── eventbridge-scheduler.png
-└── ses-email.png
+│
+├── README.md
+├── LICENSE
+├── .gitignore
+├── requirements.txt
+├── event.json
+│
+├── lambda_function.py
+├── football.py
+├── cricket.py
+├── formula1.py
+├── bedrock.py
+├── ses_email.py
+│
+├── assets/
+│   └── architecture-diagram.png
+│
+└── screenshots/
+    ├── lambda-success.png
+    ├── cloudwatch-logs.png
+    ├── eventbridge-scheduler.png
+    └── email-preview.png
 ```
 
 ---
 
-# ⚙️ Installation
+# ⚙️ Getting Started
 
-Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone <repository-url>
 ```
 
-Install the required dependencies
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+### 3. Configure Environment Variables
 
-# 🔐 Environment Variables
-
-Configure the following environment variables before deployment.
-
-```env
-SPORTS_API_KEY=
-
-MODEL_ID=eu.amazon.nova-lite-v1:0
-
-AWS_REGION=eu-north-1
-
-SENDER_EMAIL=
-
-RECIPIENT_EMAIL=
-
-FOOTBALL_API_URL=
-
-CRICKET_API_URL=
-
-F1_API_URL=
+```text
+SPORTS_API_KEY
+MODEL_ID
+AWS_REGION
+SENDER_EMAIL
+RECIPIENT_EMAIL
 ```
 
----
+### 4. Deploy
 
-# ☁️ Deployment
-
-1. Install the required dependencies.
-
-```bash
-pip install -r requirements.txt -t .
-```
-
-2. Package the project into a ZIP archive.
-
-3. Upload the package to AWS Lambda.
-
-4. Configure the environment variables.
-
-5. Create an Amazon EventBridge Scheduler.
-
-6. Verify sender and recipient email addresses in Amazon SES.
-
-7. Test the Lambda function.
+- Package the application for AWS Lambda
+- Upload the deployment package
+- Configure the environment variables
+- Verify sender and recipient emails in Amazon SES
+- Create an Amazon EventBridge Scheduler
+- Test the Lambda function
 
 ---
 
 # 📧 Sample Newsletter
 
-```text
+```
 🏆 SportsPulse Daily
 
 ⚽ Football
@@ -189,38 +164,37 @@ Latest football highlights...
 Latest cricket updates...
 
 🏎️ Formula 1
-Latest Formula 1 race results...
+Latest Formula 1 news...
 
 🧠 AI Matchday Summary
 
-AI-generated sports insights powered by Amazon Bedrock.
+Generated using Amazon Bedrock.
 ```
 
 ---
 
-# 🚧 Challenges
+# 💡 Challenges Faced
 
 - Packaging Python dependencies for AWS Lambda
 - Configuring Amazon Bedrock model access
-- Setting up Amazon SES for email delivery
-- Handling external sports API limitations
-- Automating execution using Amazon EventBridge Scheduler
+- Setting up Amazon SES email verification
+- Handling third-party sports API limitations
+- Automating daily execution with EventBridge Scheduler
 
 ---
 
-# 🚀 Future Improvements
+# 🚀 Future Enhancements
 
-- Personalized newsletters
 - Team-specific subscriptions
-- Live score integration
-- Rich HTML templates
-- Weekly AI sports analysis
+- Live score notifications
+- Weekly AI match analysis
+- Personalized newsletters
 - Additional sports coverage
-- Mobile-optimized email design
+- Enhanced HTML email templates
 
 ---
 
-# 🛠️ Technology Stack
+# 🧰 Tech Stack
 
 - Python
 - AWS Lambda
@@ -238,16 +212,10 @@ This project is licensed under the MIT License.
 
 ---
 
-## 📊 Project Highlights
+<div align="center">
 
-- ⚡ Fully Serverless Architecture
-- 🤖 AI-Powered Sports Summaries
-- 📧 Automated Daily Email Delivery
-- ☁️ Built Entirely on AWS
-- 🏆 Developed as an AWS Builder Challenge Project
+### ⭐ If you found this project interesting, consider giving it a star!
 
----
+**Built with ❤️ using AWS Serverless Services**
 
-<p align="center">
-Built with ❤️ using AWS Serverless Services
-</p>
+</div>
