@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="assets/banner.png" alt="SportsPulse AI Banner" width="100%">
+</p>
+
+# 🏆 SportsPulse AI
+
+> **An AI-powered daily sports newsletter built with AWS serverless services.**
 # 🏆 SportsPulse AI
 
 > **An AI-powered daily sports newsletter built with AWS serverless services.**
